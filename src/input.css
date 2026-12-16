@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@font-face {
+    font-family: "Zain";
+    src: url("/alfont_com_Zain-PC-VF.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@theme {
+    --font-sans: "Zain", sans-serif;
+    --font-display: "Zain", sans-serif;
+    --font-arabic: "Zain", sans-serif;
+
+    --color-ink: #f4f7f6;
+    --color-muted: #a4afaa;
+    --color-green: #36d8c2;
+    --color-green-dark: #20ad9b;
+    --color-pale: #0b1114;
+    --color-line: #ffffff20;
+    --color-night: #070a0d;
+    --color-panel: #10171b;
+
+    /* FONT SIZE CUSTOMIZATION: adjust these Tailwind text sizes to personalize the site. */
+    --text-xs: 12px;
+    --text-sm: 14px;
+    --text-base: 16px;
+    --text-lg: 18px;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 85px;
+    }
+
+    body {
+        @apply m-0 bg-night font-sans font-medium text-ink antialiased;
+    }
+
+    [v-cloak] {
+        display: none;
+    }
+}
