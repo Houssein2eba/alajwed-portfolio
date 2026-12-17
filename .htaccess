@@ -1,0 +1,11 @@
+Options -Indexes
+RewriteEngine On
+
+<FilesMatch "^(?:\.|bootstrap\.php$|package(?:-lock)?\.json$|Dockerfile$|compose\.yaml$|README\.md$|DEPLOY_INFINITYFREE\.md$|.*\.sql$|.*\.sqlite(?:-journal|-wal|-shm)?$)">
+    Require all denied
+</FilesMatch>
+
+RewriteRule ^(?:app|config|data|database|docker|node_modules|routes|src|vendor)(?:/|$) - [F,NC,L]
+
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteRule ^(.*)$ public/$1 [L]

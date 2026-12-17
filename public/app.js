@@ -12,14 +12,7 @@ const copy = {
             { title: "Creative direction", description: "Visual concepts and a consistent look that bring a campaign together across every screen.", tools: "STORY · IMAGE · DESIGN" }
         ],
         selectedWork: "SELECTED WORK", workTitle: "Recent cuts.", workIntro: "A handful of stories, shaped for screens big and small. More projects coming soon.",
-        latestFilms: "LATEST FILMS", projects: "PROJECTS", scrollPlaylist: "SCROLL FOR MORE", playerReady: "Your next favorite film goes here.", addVideoLinks: "Video links will be added soon", previewMode: "VIDEO PLAYER", nowPlaying: "NOW SELECTED", playerNote: "Choose a project to play it here. Add a YouTube, Facebook or direct video link in app.js to activate the player.",
-        videos: [
-            { title: "Featured film 01", category: "FILM · PROJECT 01", duration: "--:--", url: "" },
-            { title: "Podcast story 02", category: "PODCAST · PROJECT 02", duration: "--:--", url: "" },
-            { title: "Brand story 03", category: "BRAND FILM · PROJECT 03", duration: "--:--", url: "" },
-            { title: "Short film 04", category: "SHORT FILM · PROJECT 04", duration: "--:--", url: "" },
-            { title: "Visual story 05", category: "MOTION · PROJECT 05", duration: "--:--", url: "" }
-        ],
+        latestFilms: "LATEST FILMS", projects: "PROJECTS", scrollPlaylist: "SCROLL FOR MORE", playerReady: "Your next favorite film goes here.", addVideoLinks: "Video links will be added soon", noVideos: "No films published yet.", previewMode: "VIDEO PLAYER", nowPlaying: "NOW SELECTED", playerNote: "Choose a project to play it here. Manage titles and video links in the admin dashboard.",
         aboutLabel: "A LITTLE ABOUT ME", aboutTitle: "Stories edited with intent, from first cut to final grade.", aboutLead: "I'm Abdellah Alajwad — a video editor and motion designer focused on story, rhythm and detail.", aboutImageTitle: "Frame by frame.", aboutImageCaption: "Always in pursuit of the right feeling.", creativeFields: "CREATIVE FIELDS", languagesSupported: "LANGUAGES SUPPORTED", storytelling: "STORY FIRST",
         aboutDetail: "I believe the strongest edits make you feel something before you notice how they were made. I bring story, sound and image together to make work that stays with you — wherever in the world you watch.",
         processLabel: "A CLEAR PROCESS", processTitle: "From brief to final frame.", processIntro: "Good collaboration makes good work. Here's how we bring your idea to life.",
@@ -44,14 +37,7 @@ const copy = {
             { title: "Direction créative", description: "Des concepts visuels et une esthétique cohérente sur tous les supports de votre campagne.", tools: "RÉCIT · IMAGE · DESIGN" }
         ],
         selectedWork: "PROJETS CHOISIS", workTitle: "Derniers montages.", workIntro: "Quelques histoires pensées pour tous les écrans. D'autres projets bientôt.",
-        latestFilms: "DERNIERS FILMS", projects: "PROJETS", scrollPlaylist: "DÉFILER POUR VOIR", playerReady: "Votre prochain film préféré sera ici.", addVideoLinks: "Les liens vidéo seront ajoutés bientôt", previewMode: "LECTEUR VIDÉO", nowPlaying: "SÉLECTION ACTUELLE", playerNote: "Choisissez un projet pour le lire ici. Ajoutez un lien YouTube, Facebook ou vidéo directe dans app.js pour activer le lecteur.",
-        videos: [
-            { title: "Film sélectionné 01", category: "FILM · PROJET 01", duration: "--:--", url: "" },
-            { title: "Récit podcast 02", category: "PODCAST · PROJET 02", duration: "--:--", url: "" },
-            { title: "Film de marque 03", category: "MARQUE · PROJET 03", duration: "--:--", url: "" },
-            { title: "Court-métrage 04", category: "COURT-MÉTRAGE · PROJET 04", duration: "--:--", url: "" },
-            { title: "Récit visuel 05", category: "MOTION · PROJET 05", duration: "--:--", url: "" }
-        ],
+        latestFilms: "DERNIERS FILMS", projects: "PROJETS", scrollPlaylist: "DÉFILER POUR VOIR", playerReady: "Votre prochain film préféré sera ici.", addVideoLinks: "Les liens vidéo seront ajoutés bientôt", noVideos: "Aucun film publié pour le moment.", previewMode: "LECTEUR VIDÉO", nowPlaying: "SÉLECTION ACTUELLE", playerNote: "Choisissez un projet pour le lire ici. Gérez les titres et les liens vidéo depuis le tableau de bord.",
         aboutLabel: "QUELQUES MOTS SUR MOI", aboutTitle: "Des histoires montées avec intention, du premier cut à l'étalonnage final.", aboutLead: "Je suis Abdellah Alajwad, monteur vidéo et motion designer, avec le goût du récit, du rythme et du détail.", aboutImageTitle: "Image après image.", aboutImageCaption: "Toujours à la recherche de la bonne émotion.", creativeFields: "DOMAINES CRÉATIFS", languagesSupported: "LANGUES DISPONIBLES", storytelling: "LE RÉCIT D'ABORD",
         aboutDetail: "Les meilleurs montages nous font ressentir quelque chose avant même que l'on remarque leur fabrication. J'associe récit, son et image pour créer des films qui restent en mémoire, partout dans le monde.",
         processLabel: "UNE MÉTHODE CLAIRE", processTitle: "Du brief à la dernière image.", processIntro: "Une bonne collaboration fait naître de beaux projets. Voici comment donner vie à votre idée.",
@@ -76,14 +62,7 @@ const copy = {
             { title: "التوجيه الإبداعي", description: "أفكار بصرية وهوية متناسقة تجمع حملتك على مختلف الشاشات والمنصات.", tools: "قصة · صورة · تصميم" }
         ],
         selectedWork: "أعمال مختارة", workTitle: "أحدث الأعمال.", workIntro: "حكايات صُممت للشاشات الكبيرة والصغيرة. المزيد من المشاريع قريباً.",
-        latestFilms: "أحدث الأفلام", projects: "مشاريع", scrollPlaylist: "مرر لاستعراض القائمة", playerReady: "فيلمك المفضل القادم سيكون هنا.", addVideoLinks: "ستُضاف روابط الفيديو قريباً", previewMode: "مشغل الفيديو", nowPlaying: "المحدد الآن", playerNote: "اختر مشروعاً لتشغيله هنا. أضف رابط يوتيوب أو فيسبوك أو فيديو مباشر في app.js لتفعيل المشغل.",
-        videos: [
-            { title: "فيلم مختار 01", category: "فيلم · مشروع 01", duration: "--:--", url: "" },
-            { title: "حكاية بودكاست 02", category: "بودكاست · مشروع 02", duration: "--:--", url: "" },
-            { title: "حكاية علامة 03", category: "فيلم علامة · مشروع 03", duration: "--:--", url: "" },
-            { title: "فيلم قصير 04", category: "فيلم قصير · مشروع 04", duration: "--:--", url: "" },
-            { title: "حكاية بصرية 05", category: "موشن · مشروع 05", duration: "--:--", url: "" }
-        ],
+        latestFilms: "أحدث الأفلام", projects: "مشاريع", scrollPlaylist: "مرر لاستعراض القائمة", playerReady: "فيلمك المفضل القادم سيكون هنا.", addVideoLinks: "ستُضاف روابط الفيديو قريباً", noVideos: "لا توجد أفلام منشورة بعد.", previewMode: "مشغل الفيديو", nowPlaying: "المحدد الآن", playerNote: "اختر مشروعاً لتشغيله هنا. أدر العناوين وروابط الفيديو من لوحة التحكم.",
         aboutLabel: "نبذة عني", aboutTitle: "حكايات تُروى بعناية، من أول قصّة حتى اللمسة النهائية.", aboutLead: "أنا Abdellah Alajwad، مونتير فيديو ومصمم موشن، أركز على القصة والإيقاع والتفاصيل.", aboutImageTitle: "لقطة بعد لقطة.", aboutImageCaption: "أسعى دائماً إلى الوصول للشعور المناسب.", creativeFields: "مجالات إبداعية", languagesSupported: "لغات متاحة", storytelling: "القصة أولاً",
         aboutDetail: "أجمل الأعمال تجعلك تشعر قبل أن تلاحظ كيف صُنعت. أجمع القصة والصوت والصورة لأصنع محتوى يبقى في الذاكرة، أينما شاهدته.",
         processLabel: "منهجية واضحة", processTitle: "من الفكرة حتى آخر لقطة.", processIntro: "التعاون الجيد يصنع عملاً جميلاً. هكذا نحول فكرتك إلى حقيقة.",
@@ -98,8 +77,6 @@ const copy = {
 };
 
 const serviceIcons = ["◧", "✳", "♫", "✳"];
-// Replace each empty value with the matching project's YouTube, Facebook, or direct video URL.
-const videoLinks = ["", "", "", "", ""];
 
 function resolveVideo(url) {
     if (!url) return { type: "placeholder", embed: "" };
@@ -147,10 +124,19 @@ const app = Vue.createApp({
             return copy[this.language];
         },
         videos() {
-            return this.t.videos.map((video, index) => ({ ...video, url: videoLinks[index] }));
+            return (window.portfolioVideos || []).map(video => ({
+                id: video.id,
+                title: video[`title_${this.language}`] || video.title_en,
+                category: video[`category_${this.language}`] || video.category_en,
+                duration: video.duration || "--:--",
+                url: video.video_url || ""
+            }));
         },
         currentVideo() {
             const video = this.videos[this.selectedVideo];
+            if (!video) {
+                return { title: this.t.noVideos, category: "", duration: "--:--", url: "", ...resolveVideo("") };
+            }
             const resolved = resolveVideo(video.url);
             return { ...video, ...resolved };
         }

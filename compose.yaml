@@ -2,5 +2,14 @@ services:
   portfolio:
     build: .
     ports:
-      - "8080:80"
+      - "127.0.0.1:8080:80"
+    environment:
+      DB_PATH: /var/lib/portfolio/portfolio.sqlite
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    volumes:
+      - portfolio_data:/var/lib/portfolio
     restart: unless-stopped
+
+volumes:
+  portfolio_data:

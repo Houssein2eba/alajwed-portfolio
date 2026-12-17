@@ -4,6 +4,8 @@
 # Environment variables
 .env
 .env.local
+/data/
+/config/hosting.php
 
 # Logs
 *.log

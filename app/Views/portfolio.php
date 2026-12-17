@@ -1,8 +1,3 @@
-<?php
-$supportedLanguages = ['en', 'fr', 'ar'];
-$requestedLanguage = $_GET['lang'] ?? 'en';
-$initialLanguage = in_array($requestedLanguage, $supportedLanguages, true) ? $requestedLanguage : 'en';
-?>
 <!doctype html>
 <html lang="<?= htmlspecialchars($initialLanguage, ENT_QUOTES, 'UTF-8') ?>" dir="<?= $initialLanguage === 'ar' ? 'rtl' : 'ltr' ?>">
 <head>
@@ -11,10 +6,11 @@ $initialLanguage = in_array($requestedLanguage, $supportedLanguages, true) ? $re
     <meta name="theme-color" content="#070a0d">
     <meta name="description" content="Video editor, filmmaker and motion designer. Stories shaped with rhythm, sound and cinematic detail.">
     <title>Abdellah Alajwad — Video Editor &amp; Motion Designer</title>
-    <link rel="preload" href="alfont_com_Zain-PC-VF.ttf" as="font" type="font/ttf" crossorigin>
-    <link rel="stylesheet" href="build.css">
+    <link rel="preload" href="/alfont_com_Zain-PC-VF.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="/build.css">
     <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js" defer></script>
-    <script src="app.js?v=<?= filemtime(__DIR__ . '/app.js') ?>" defer></script>
+    <script>window.portfolioVideos = <?= json_encode($publicVideos, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT | JSON_THROW_ON_ERROR) ?>;</script>
+    <script src="/app.js?v=<?= filemtime(__DIR__ . '/../../public/app.js') ?>" defer></script>
 </head>
 <body>
 <div id="app" v-cloak :dir="language === 'ar' ? 'rtl' : 'ltr'" :class="{ 'font-arabic': language === 'ar' }">
@@ -104,11 +100,11 @@ $initialLanguage = in_array($requestedLanguage, $supportedLanguages, true) ? $re
                         <video v-else-if="currentVideo.type === 'file'" class="block h-full w-full border-0 bg-[#111] object-contain" :key="currentVideo.url" :src="currentVideo.url" controls playsinline></video>
                         <div v-else class="flex h-full w-full flex-col items-center justify-center gap-3 bg-[radial-gradient(ellipse_at_55%_40%,#315743,#17251d_63%,#111813)] text-white">
                             <div class="grid h-16 w-16 place-items-center rounded-full border border-white/60 text-[15px]"><span class="translate-x-0.5">▶</span></div>
-                            <p class="m-0 font-display text-lg font-bold tracking-[-.03em]">{{ t.playerReady }}</p>
+                            <p class="m-0 font-display text-lg font-bold tracking-[-.03em]">{{ videos.length ? t.playerReady : t.noVideos }}</p>
                             <span class="text-sm font-semibold text-white/85">{{ t.addVideoLinks }}</span>
                         </div>
                         <div v-if="!currentVideo.url" class="absolute start-[17px] top-[17px] flex items-center gap-2 text-xs font-bold tracking-[.12em] text-white"><span class="inline-block h-[7px] w-[7px] rounded-full bg-[#45ac74] shadow-[0_0_0_4px_rgba(69,172,116,.12)]"></span>{{ t.previewMode }}</div>
-                        <div class="absolute bottom-[15px] end-[18px] text-[11px] font-bold tracking-[.1em] text-white">{{ String(selectedVideo + 1).padStart(2, '0') }} <span class="text-white/55">/ 05</span></div>
+                        <div class="absolute bottom-[15px] end-[18px] text-[11px] font-bold tracking-[.1em] text-white">{{ String(videos.length ? selectedVideo + 1 : 0).padStart(2, '0') }} <span class="text-white/55">/ {{ String(videos.length).padStart(2, '0') }}</span></div>
                     </div>
                     <div class="flex items-center justify-between gap-5 py-[18px] pb-2">
                         <div><p class="mb-[7px] text-[10px] font-bold leading-relaxed tracking-[.13em] text-green">{{ t.nowPlaying }}</p><h3 class="m-0 font-display text-lg font-bold tracking-[-.04em]">{{ currentVideo.title }}</h3></div>
@@ -117,14 +113,15 @@ $initialLanguage = in_array($requestedLanguage, $supportedLanguages, true) ? $re
                     <p class="mb-0 mt-1 max-w-[520px] text-sm leading-[1.7] text-muted">{{ t.playerNote }}</p>
                 </div>
                 <div class="min-w-0">
-                    <div class="flex h-[35px] items-center justify-between border-b border-white/15 px-px pb-3 text-xs font-bold tracking-[.12em]"><span>{{ t.latestFilms }}</span><span class="text-[10px] text-white/50">05 {{ t.projects }}</span></div>
+                    <div class="flex h-[35px] items-center justify-between border-b border-white/15 px-px pb-3 text-xs font-bold tracking-[.12em]"><span>{{ t.latestFilms }}</span><span class="text-[10px] text-white/50">{{ String(videos.length).padStart(2, '0') }} {{ t.projects }}</span></div>
                     <div class="max-h-[395px] overflow-y-auto [scrollbar-color:#ffffff30_transparent] [scrollbar-width:thin] max-md:max-h-none" role="list">
-                        <button v-for="(video, index) in videos" :key="video.title" class="group grid min-h-[74px] w-full grid-cols-[26px_26px_minmax(0,1fr)_auto] items-center gap-2 border-0 border-b border-white/10 bg-transparent py-3 text-start" type="button" @click="selectVideo(index)" role="listitem">
+                        <button v-for="(video, index) in videos" :key="video.id" class="group grid min-h-[74px] w-full grid-cols-[26px_26px_minmax(0,1fr)_auto] items-center gap-2 border-0 border-b border-white/10 bg-transparent py-3 text-start" type="button" @click="selectVideo(index)" role="listitem">
                             <span class="text-xs text-white/50">0{{ index + 1 }}</span>
                             <span class="grid h-6 w-6 place-items-center rounded-full border border-white/20 text-[8px] text-green transition-colors group-hover:border-green" :class="{ 'border-green bg-green text-night': selectedVideo === index }" aria-hidden="true">{{ selectedVideo === index ? 'Ⅱ' : '▶' }}</span>
                             <span class="grid min-w-0 gap-[5px]"><strong class="truncate font-display text-sm font-semibold text-white/85 transition-colors group-hover:text-green" :class="{ 'text-green': selectedVideo === index }">{{ video.title }}</strong><small class="truncate text-xs tracking-[.08em] text-white/50">{{ video.category }}</small></span>
                             <span class="text-xs text-white/50">{{ video.duration }}</span>
                         </button>
+                        <p v-if="!videos.length" class="py-6 text-sm leading-6 text-muted">{{ t.noVideos }}</p>
                     </div>
                     <div class="flex min-h-12 items-center justify-between text-sm font-bold tracking-[.08em] text-white/65 rtl:tracking-normal rtl:text-[15px]"><span>{{ t.scrollPlaylist }}</span><span class="text-[15px] text-green" aria-hidden="true">↓</span></div>
                 </div>
